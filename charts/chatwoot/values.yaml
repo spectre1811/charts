@@ -161,8 +161,10 @@ postgresql:
   # postgresqlPort: 5432
 
 redis:
+  # Official Redis image, same 6.2 line as before. bitnamilegacy images no longer get updates.
   image:
-    repository: bitnamilegacy/redis
+    repository: library/redis
+    tag: 6.2.24-bookworm
   enabled: true
   nameOverride: chatwoot-redis
   auth:
@@ -177,6 +179,8 @@ redis:
   # port: 6379
   sentinel:
     enabled: false
+    # Sentinel mode needs scripts that only the Bitnami images contain, so if you enable it,
+    # also set redis.image.repository to bitnamilegacy/redis and redis.image.tag to 6.2.7-debian-11-r3.
     # masterSet: mymaster
     # image:
     #   repository: bitnamilegacy/redis-sentinel
