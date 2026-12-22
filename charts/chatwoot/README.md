@@ -123,6 +123,8 @@ The command removes all the Kubernetes components associated with the chart and 
 
 Enable Sentinel for high availability with automatic failover. `REDIS_SENTINELS` and `REDIS_SENTINEL_MASTER_NAME` env vars are auto-configured.
 
+> **Note**: Sentinel mode needs scripts that only the Bitnami images contain. When you enable it, set `redis.image.repository` to `bitnamilegacy/redis` and `redis.image.tag` to `6.2.7-debian-11-r3`, and set `redis.sentinel.image` as shown in `values.yaml`.
+
 | Name                                | Description                                                                | Default Value                                       |
 | ----------------------------------- | -------------------------------------------------------------------------  | --------------------------------------------------- |
 | `redis.sentinel.enabled`            | Enable Redis Sentinel                                                      | `false`                                             |
